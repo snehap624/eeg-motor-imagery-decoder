@@ -32,9 +32,30 @@ There are about 90 trials per subject, so individual scores are noisy and vary a
 
 ![Accuracy by subject](accuracy_by_subject.png)
 
+### Comparing classifiers
+
+I compared LDA, Logistic regression, and SVM. I predicted LDA would be most accurate because I only have about 90 trials per subject which is a relatively small sample size. I kept everything the same (same data, CSP with 6 components) and swapped only the final classifier, running all 30 subjects. `03_compare_classifiers.py` runs this and saves `classifier_comparison.png`.
+
+| Classifier | Average accuracy | Std dev | Subjects above 0.6 |
+|---|---|---|---|
+| LDA | 63% | 13% | 15 |
+| Logistic regression | 64% | 13% | 18 |
+| SVM | 63% | 13% | 16 |
+
+The three methods are within one point of each other and are basically tied.
+
+![Classifier comparison](classifier_comparison.png)
+
+## What I learned
+
+- The results vary a lot depending on the subject which is why even though I'm testing different methods of decoding, there's a general trend with the 3 bars moving together based on the subject. The results vary from 50% to above 90%.
+- I changed two settings of the LDA decoder at once early on, so I couldn't tell which one helped improve the accuracy. Now, I make sure to change one thing at a time and then run the decoder.
+- Swapping the classifier (LDA, logistic regression, SVM) changed the average by less than 1 point.
+- Adding real-movement runs gave me double the trials, but the decoder may partly be using muscle activity there.
+
 ## What's next
 
-Next, I plan to compare this CSP + LDA decoder with a second method. I also want to test across new subjects and move toward real-time decoding.
+Next, I want to test across new subjects and move toward real-time decoding.
 
 ## Data and citations
 
